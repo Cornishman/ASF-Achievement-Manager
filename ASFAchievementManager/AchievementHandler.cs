@@ -24,11 +24,11 @@ public sealed class AchievementHandler : ClientMsgHandler {
 #pragma warning disable IDE0010 // VS, go home, you're drunk
 		switch (packetMsg.MsgType) {
 			case EMsg.ClientGetUserStatsResponse:
-				ClientMsgProtobuf<CMsgClientGetUserStatsResponse> getAchievementsResponse = new(packetMsg);
+				ClientMsgProtobuf<CMsgClientGetUserStatsResponse> getAchievementsResponse = new(packetMsg, SteamKitProtobuf.Model);
 				Client.PostCallback(new GetAchievementsCallback(packetMsg.TargetJobID, getAchievementsResponse.Body));
 				break;
 			case EMsg.ClientStoreUserStatsResponse:
-				ClientMsgProtobuf<CMsgClientStoreUserStatsResponse> setAchievementsResponse = new(packetMsg);
+				ClientMsgProtobuf<CMsgClientStoreUserStatsResponse> setAchievementsResponse = new(packetMsg, SteamKitProtobuf.Model);
 				Client.PostCallback(new SetAchievementsCallback(packetMsg.TargetJobID, setAchievementsResponse.Body));
 				break;
 			default:
@@ -291,7 +291,7 @@ public sealed class AchievementHandler : ClientMsgHandler {
 		if (responses.Count > 0) {
 			responses.Add("Trying to switch remaining achievements..."); //if some errors occured
 		}
-		ClientMsgProtobuf<CMsgClientStoreUserStats2> request = new(EMsg.ClientStoreUserStats2) {
+		ClientMsgProtobuf<CMsgClientStoreUserStats2> request = new(EMsg.ClientStoreUserStats2, SteamKitProtobuf.Model) {
 			SourceJobID = Client.GetNextJobID(),
 			Body = {
 				game_id =  appId,
@@ -315,7 +315,7 @@ public sealed class AchievementHandler : ClientMsgHandler {
 			return null;
 		}
 
-		ClientMsgProtobuf<CMsgClientGetUserStats> request = new(EMsg.ClientGetUserStats) {
+		ClientMsgProtobuf<CMsgClientGetUserStats> request = new(EMsg.ClientGetUserStats, SteamKitProtobuf.Model) {
 			SourceJobID = Client.GetNextJobID(),
 			Body = {
 				game_id =  gameID,
